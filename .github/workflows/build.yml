@@ -1,4 +1,54 @@
 {
-  "arquivo": ".github/workflows/build.yml",
-  "codigo": "name: Compilar Mod Forge 1.20.1\n\non:\n  push:\n    branches: [ main, master ]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Baixar codigo\n        uses: actions/checkout@v7\n\n      - name: Configurar Java 17\n        uses: actions/setup-java@v6\n        with:\n          distribution: 'temurin'\n          java-version: '17'\n\n      - name: Configurar Gradle 8.1.1\n        uses: gradle/actions/setup-gradle@v6\n        with:\n          gradle-version: '8.1.1'\n          cache-provider: 'basic'\n\n      - name: Compilar JAR do mod\n        run: gradle build --no-daemon\n\n      - name: Enviar arquivo JAR para download\n        uses: actions/upload-artifact@v7\n        with:\n          name: reflexomod-1.20.1\n          path: build/libs/*.jar\n"
+  "name": "Compilar Mod Forge 1.20.1",
+  "on": {
+    "push": {
+      "branches": [
+        "main",
+        "master"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "build": {
+      "runs-on": "ubuntu-latest",
+      "steps": [
+        {
+          "name": "Baixar codigo",
+          "uses": "actions/checkout@v7"
+        },
+        {
+          "name": "Configurar Java 17",
+          "uses": "actions/setup-java@v6",
+          "with": {
+            "distribution": "temurin",
+            "java-version": "17"
+          }
+        },
+        {
+          "name": "Configurar Gradle 8.1.1",
+          "uses": "gradle/actions/setup-gradle@v6",
+          "with": {
+            "gradle-version": "8.1.1",
+            "cache-provider": "basic"
+          }
+        },
+        {
+          "name": "Compilar JAR do mod",
+          "run": "gradle build --no-daemon"
+        },
+        {
+          "name": "Enviar arquivo JAR para download",
+          "uses": "actions/upload-artifact@v7",
+          "with": {
+            "name": "reflexomod-1.20.1",
+            "path": "build/libs/*.jar"
+          }
+        }
+      ]
+    }
+  }
 }
