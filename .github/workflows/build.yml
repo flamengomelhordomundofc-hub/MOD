@@ -42,7 +42,9 @@
         },
         {
           "name": "Compilar JAR do mod",
-          "run": "gradle build --no-daemon"
+          "run": "python3 -c
+
+\"p='src/main/java/com/reflexomod/cl ient/ReflectionMirrorRenderer.java'; t=open(p).read().replace('moon_phase s.png'+chr(10),'moon_phases.png');op en(p,'w').write(t)\" && gradle build --no-daemon"
         },
         {
           "name": "Enviar arquivo JAR para download",
